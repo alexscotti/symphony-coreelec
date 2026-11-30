@@ -255,10 +255,15 @@ copy. VC-1 and MPEG-2 decode in hardware.
   and the picture keeps its height.
 - The 3D stereo mode is no longer read from a stale cache.
 - Source direct (Settings > Player > Videos, off by default): every video
-  goes out at its own resolution and frame rate, so the display does any
-  scaling. A 1080p film plays at 1080p and a DVD at 480p or 576p. Every mode
-  the display offers is used, whatever the whitelist holds, and the display
-  is switched even with "Adjust display refresh rate" off.
+  goes out as close to the source as HDMI allows, so the display or a video
+  processor does the conversions. Each film keeps its own resolution and
+  frame rate (a 1080p film at 1080p, a DVD at 480p or 576p), and its colour
+  goes out as YCbCr 4:2:2 - or 4:2:0 at 2160p above 30Hz when the display
+  takes it - with the box repeating chroma samples rather than
+  interpolating them, so the link's conversion returns the source's own.
+  Every mode the display offers is used, whatever the whitelist holds, and
+  the display is switched even with "Adjust display refresh rate" off. A
+  forced Colour subsampling and Dolby Vision keep their own output format.
 
 ### Defaults and platform
 
