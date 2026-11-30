@@ -80,7 +80,7 @@ done
 unsquashfs -q -d "$W/x" -no-xattrs "$NEW" /usr/share/symphony/guisettings.d >/dev/null 2>&1
 setting() { sed -n "s|.*<setting id=\"$2\"[^>]*>\\([^<]*\\)<.*|\\1|p" "$W/x/usr/share/symphony/guisettings.d/$1" 2>/dev/null | head -1; }
 for kv in disc.playback=2 audiooutput.passthrough=true audiooutput.channels=10 audiooutput.streamsilence=0 \
-          videoplayer.stereoscopicplaybackmode=1 services.airplay=false; do
+          videoplayer.adjustrefreshrate=2 videoplayer.stereoscopicplaybackmode=1 services.airplay=false; do
   [ "$(setting 10-symphony.xml "${kv%%=*}")" = "${kv#*=}" ] && ok "10-symphony.xml: $kv" || bad "10-symphony.xml: wanted $kv"
 done
 setting 10-symphony.xml audiooutput.passthroughdevice | grep -q AML-AUGESOUND \
