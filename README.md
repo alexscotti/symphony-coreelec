@@ -254,6 +254,11 @@ copy. VC-1 and MPEG-2 decode in hardware.
 - Kodi's vertical picture shift works with frame-packed 3D: both eyes move
   and the picture keeps its height.
 - The 3D stereo mode is no longer read from a stale cache.
+- Source direct (Settings > Player > Videos, off by default): every video
+  goes out at its own resolution and frame rate, so the display does any
+  scaling. A 1080p film plays at 1080p and a DVD at 480p or 576p. Every mode
+  the display offers is used, whatever the whitelist holds, and the display
+  is switched even with "Adjust display refresh rate" off.
 
 ### Defaults and platform
 
