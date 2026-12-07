@@ -62,7 +62,8 @@ CoreELEC/CoreELEC  coreelec-22          official CoreELEC
   = alexscotti/CoreELEC  symphony
 
 CoreELEC/xbmc  (the commit official CoreELEC pins)
-  + SamuriHL's Kodi commits
+  + SamuriHL's Kodi commits, except his A/V sync
+  + CoreELEC's newer A/V sync (matthane)
   + Symphony commits
   = alexscotti/xbmc  symphony
 ```
@@ -78,7 +79,18 @@ the kernel's `amdv` driver, `libdovi` built from source, an updated
 HDR-composited Kodi GUI. Every one of his commits is cherry-picked here with
 `-x`, keeping his authorship, so `git log` shows exactly which work is his.
 His Kodi commits are replayed onto CoreELEC's own Kodi tree in the same way.
-His update-checker add-on and his boot splash are not carried.
+His update-checker add-on and his boot splash are not carried, nor is his
+Kodi A/V sync work, which CoreELEC's newer A/V sync replaces (below).
+
+**CoreELEC's A/V sync.** Kodi's audio/video sync is taken from a newer
+CoreELEC Kodi tree than the one official CoreELEC pins: matthane's rework,
+which presents video frames on the video plane's own vsync, starts the clock
+from the measured display latency, measures and corrects the start of audio
+once and exactly, and times passthrough audio by its packets. The audio
+engine, the audio player, the clock and the render manager are CoreELEC's
+files as of a named commit, with this fork's and SamuriHL's other changes to
+them re-applied; the commit message in `alexscotti/xbmc` lists each one, and
+every matthane commit it includes.
 
 **Symphony's commits.** On top of both, in Kodi and in the CoreELEC tree
 (kernel drivers, `libbluray`, packaging). They are listed in "What the fork
@@ -237,6 +249,18 @@ copy. VC-1 and MPEG-2 decode in hardware.
 
 ### Audio
 
+- Audio and video stay together after a pause, a seek or a chapter skip:
+  the start of the audio is corrected once and exactly, and no longer shifts
+  again a moment later. The offset is steady, so it can be measured once and
+  set with Audio offset, whose step is now 5 ms and which is applied exactly
+  (CoreELEC's A/V sync, see Lineage).
+- A change to Audio offset during playback also applies to passthrough and
+  transcoded audio at once, not at the next pause or seek.
+- TrueHD passthrough keeps its stream going through a pause, a seek and a
+  resume, so a receiver does not drop it at each one, and passthrough audio is
+  no longer interrupted to correct a small drift: the picture follows it.
+- While the display is disconnected, playback and its audio both stop, and
+  they restart in sync.
 - After a DTS sync loss (for example a chapter skip), DTS-HD frames that
   carry no type are skipped instead of breaking the stream.
 - The audio engine keeps serving the player while the audio device will not
@@ -707,8 +731,9 @@ internet.
   built.
 - [Kodi](https://github.com/xbmc/xbmc) and CoreELEC's Kodi tree.
 - [SamuriHL](https://github.com/SamuriHL/CoreELEC), whose disc-playback work
-  this fork carries commit for commit.
-- matthane, for the video timestamp check-in fix in the decoder.
+  this fork carries commit for commit, apart from his Kodi A/V sync.
+- matthane, for the video timestamp check-in fix in the decoder and for the
+  A/V sync rework taken from CoreELEC's Kodi tree.
 - Azul Zulu 8 JRE (BD-J).
 
 Each component keeps its own licence; the fork's own files are GPL-2.0 or
