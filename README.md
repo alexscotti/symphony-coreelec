@@ -256,14 +256,33 @@ copy. VC-1 and MPEG-2 decode in hardware.
 - The 3D stereo mode is no longer read from a stale cache.
 - Source direct (Settings > Player > Videos, off by default): every video
   goes out as close to the source as HDMI allows, so the display or a video
-  processor does the conversions. Each film keeps its own resolution and
-  frame rate (a 1080p film at 1080p, a DVD at 480p or 576p), and its colour
-  goes out as YCbCr 4:2:2 - or 4:2:0 at 2160p above 30Hz when the display
-  takes it - with the box repeating chroma samples rather than
-  interpolating them, so the link's conversion returns the source's own.
-  Every mode the display offers is used, whatever the whitelist holds, and
-  the display is switched even with "Adjust display refresh rate" off. A
+  processor does the conversions. It turns on three things, and each can
+  also be chosen on its own as the "Source direct" choice of its setting:
+  - Output resolution: each film keeps its own resolution (a 1080p film at
+    1080p, a DVD at 480p or 576p). Every mode the display offers is used,
+    whatever the whitelist holds.
+  - Adjust display refresh rate: each film keeps its own frame rate, the
+    exact rate preferred over a double or whole-number multiple, switching on
+    start and stop.
+  - Colour subsampling: the colour goes out as YCbCr 4:2:2 12-bit - or 4:2:0
+    10-bit at 2160p above 30Hz when the display takes it - with the box
+    repeating chroma samples rather than interpolating them, so the link's
+    conversion returns the source's own. As its own choice it also works
+    while the box scales the picture. It is put back after an HDMI
+    reconnect, which used to leave the link at 4:4:4.
+
+  The display is switched even with "Adjust display refresh rate" off. A
   forced Colour subsampling and Dolby Vision keep their own output format.
+- Output resolution (Settings > Player > Videos): Auto leaves the choice to
+  the whitelist, as before; 2160p or 1080p sends every 2D video at that
+  height, at its own frame rate (3D keeps its frame-packed modes).
+- Scaling filter (Settings > Player > Videos): the filter the AM9 Pro's
+  video scaler uses when it resizes the picture - Default (Bicubic, the
+  box's own), Catmull-Rom, Sharp Bicubic, Lanczos-2, Spline16,
+  Mitchell-Netravali, B-Spline or Bilinear. It applies at once.
+- A Blu-ray opened while another video plays (for example by a playlist's
+  repeat) shows its menu: the screen used to stay blank behind the busy
+  spinner for good.
 
 ### Defaults and platform
 
