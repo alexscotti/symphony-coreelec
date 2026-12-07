@@ -53,16 +53,14 @@ Oppo. This build, on the Ugoos AM9 Pro, is that replacement.
 
 ## Lineage
 
-Three layers, each a public git history:
+Both trees are public git histories:
 
 ```
 CoreELEC/CoreELEC  coreelec-22          official CoreELEC
-  + SamuriHL/CoreELEC  samurihl-ce22    SamuriHL's playback work
   + Symphony commits                     this fork
   = alexscotti/CoreELEC  symphony
 
 CoreELEC/xbmc  (the commit official CoreELEC pins)
-  + SamuriHL's Kodi commits, except his A/V sync
   + CoreELEC's newer A/V sync (matthane)
   + Symphony commits
   = alexscotti/xbmc  symphony
@@ -72,15 +70,16 @@ CoreELEC/xbmc  (the commit official CoreELEC pins)
 at the commit named in `UPSTREAM_BASE`. The fork is rebased onto newer
 official commits; it is never a merge of them.
 
-**SamuriHL's fork.** SamuriHL maintains a CoreELEC fork focused on disc
-playback on Amlogic hardware: Dolby Vision enhancement-layer handling in
-the kernel's `amdv` driver, `libdovi` built from source, an updated
-`libbluray` with extensive BD-J fixes, multichannel LPCM over HDMI, and an
-HDR-composited Kodi GUI. Every one of his commits is cherry-picked here with
-`-x`, keeping his authorship, so `git log` shows exactly which work is his.
-His Kodi commits are replayed onto CoreELEC's own Kodi tree in the same way.
-His update-checker add-on and his boot splash are not carried, nor is his
-Kodi A/V sync work, which CoreELEC's newer A/V sync replaces (below).
+**Where it started.** The fork began from SamuriHL's CoreELEC fork, which
+focuses on disc playback on Amlogic hardware: Dolby Vision enhancement-layer
+handling in the kernel's `amdv` driver, `libdovi` built from source, an
+updated `libbluray` with extensive BD-J fixes, multichannel LPCM over HDMI,
+and an HDR-composited Kodi GUI. His commits were cherry-picked onto official
+CoreELEC with `-x`, keeping his authorship, so `git log` shows which work
+started as his. Since then this fork has gone its own way: much of that code
+has been fixed or reworked here, some of it replaced (Kodi's A/V sync, below),
+and his later work is not followed. His update-checker add-on and his boot
+splash were never carried.
 
 **CoreELEC's A/V sync.** Kodi's audio/video sync is taken from a newer
 CoreELEC Kodi tree than the one official CoreELEC pins: matthane's rework,
@@ -88,12 +87,12 @@ which presents video frames on the video plane's own vsync, starts the clock
 from the measured display latency, measures and corrects the start of audio
 once and exactly, and times passthrough audio by its packets. The audio
 engine, the audio player, the clock and the render manager are CoreELEC's
-files as of a named commit, with this fork's and SamuriHL's other changes to
-them re-applied; the commit message in `alexscotti/xbmc` lists each one, and
+files as of a named commit, with this fork's other changes to them
+re-applied; the commit message in `alexscotti/xbmc` lists each one, and
 every matthane commit it includes.
 
-**Symphony's commits.** On top of both, in Kodi and in the CoreELEC tree
-(kernel drivers, `libbluray`, packaging). They are listed in "What the fork
+**Symphony's commits.** On top of official CoreELEC, in Kodi and in the
+CoreELEC tree (kernel drivers, `libbluray`, packaging). They are listed in "What the fork
 fixes" below. Each Kodi change is a commit on
 `alexscotti/xbmc` `symphony`, and the CoreELEC fork pins the exact Kodi
 commit in `kodi/package.mk`.
@@ -730,8 +729,8 @@ internet.
   [LibreELEC](https://github.com/LibreELEC/LibreELEC.tv), on which it is
   built.
 - [Kodi](https://github.com/xbmc/xbmc) and CoreELEC's Kodi tree.
-- [SamuriHL](https://github.com/SamuriHL/CoreELEC), whose disc-playback work
-  this fork carries commit for commit, apart from his Kodi A/V sync.
+- [SamuriHL](https://github.com/SamuriHL/CoreELEC), whose disc-playback fork
+  this one started from.
 - matthane, for the video timestamp check-in fix in the decoder and for the
   A/V sync rework taken from CoreELEC's Kodi tree.
 - Azul Zulu 8 JRE (BD-J).
