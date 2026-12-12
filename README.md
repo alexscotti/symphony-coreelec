@@ -137,9 +137,6 @@ copy. VC-1 and MPEG-2 decode in hardware.
 
 ### HDMI output
 
-- Audio stays muted across an audio format change on the HDMI link.
-  Together with "Keep audio device alive" off (see Defaults), a TrueHD
-  trailer into an AC-3 menu no longer bursts static.
 - The HDMI driver no longer sleeps 1.5 s inside its HDR work item.
 - Dolby Vision signalling is corrected when it goes wrong: a link carrying
   DV the wrong way is re-trained (also while a disc session holds DV), native
@@ -357,7 +354,10 @@ Platform:
   enough kernel) so a wrong or truncated file is reported, not loaded. The
   stick is only read. Without the module the box runs normally and plays
   Dolby Vision as HDR10. When the module is loaded, the box says so on
-  screen once per boot, so you can see it was found.
+  screen once per boot, so you can see it was found. The module is loaded
+  with three arithmetic errors in Amlogic's code corrected (a stepped HLG
+  tone curve, and tone curve and saturation tables rounded down instead of
+  to nearest); the file itself is never changed.
 - **Hostname** `symphony-coreelec-0`, published over mDNS as
   `symphony-coreelec-0.local`. A hostname set in CoreELEC's settings still
   takes precedence. Only on a slot stick: an existing CoreELEC install
@@ -495,6 +495,11 @@ shows "Dolby Vision: Driver loaded from the USB stick" (the module it copied
 from the stick, even after the stick is removed). No message means no module
 was loaded. Without the
 module the box runs normally and plays Dolby Vision as HDR10.
+
+The box loads the module with three arithmetic errors in Amlogic's code
+corrected (a stepped HLG tone curve, and tone curve and saturation tables
+rounded down instead of to nearest). The file on the stick and the copy in
+`/storage/.config` are never changed.
 
 To replace the module later: put the new one on the stick, delete
 `/storage/.config/dovi.ko` on the box (over SSH), and reboot.
