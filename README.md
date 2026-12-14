@@ -128,12 +128,10 @@ also clears the 3D mode it gave the video driver.
 ### VC-1 plays without artifacts
 
 On the AM9 Pro, hardware VC-1 showed short horizontal lines on moving
-pictures. The decoder was innocent: CoreELEC's VC-1 driver copies every
-progressive frame on the CPU through a cacheable mapping with no cache
-maintenance, and the lines were stale cache lines of an older frame. This
-build's driver invalidates the source before the copy, writes the copy back
-before the display reads it, and releases the decode buffer only after the
-copy. VC-1 and MPEG-2 decode in hardware.
+pictures: the VC-1 driver copied every frame on the CPU, and the lines were
+stale cache lines of an older frame. This build takes CoreELEC's reworked
+VC-1 decoder (matthane), which decodes straight into the display buffers with
+no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
 
 ### HDMI output
 
@@ -143,6 +141,9 @@ copy. VC-1 and MPEG-2 decode in hardware.
   DV is re-requested when the DV core was left on a conversion or disabled by
   an unplug, and the change is made without blocking playback.
 - An HDR type change at an unchanged display mode updates the link in place.
+- A restarted audio stream (a seek, a chapter skip) keeps the HDMI audio
+  clock running and its setup: a quick run of chapter skips used to leave
+  some receivers silent on DTS-HD until they were switched off and on.
 - An HDMI unplug or reconnect: the display's capabilities are kept while it
   is disconnected, a reconnect at the same mode does not rebuild the window,
   the GUI is repainted, and the video keeps its output mode.
@@ -151,6 +152,10 @@ copy. VC-1 and MPEG-2 decode in hardware.
 
 ### Dolby Vision
 
+- Dolby Vision mode Auto, the default: TV-led when the display offers it,
+  player-led when it does not. A box updated from an earlier build moves to
+  Auto if it was on the default (TV-led) and keeps a mode chosen in its
+  settings.
 - An FEL title keeps its enhancement layer: the HEVC decoder and the `amdv`
   driver no longer bypass the EL of a stream the player identifies as FEL.
 - The enhancement-layer type of a title outlives the codec instance, so a
@@ -230,6 +235,17 @@ copy. VC-1 and MPEG-2 decode in hardware.
   the end of a segment drains and presents its queued pictures instead of
   resetting the decoders at the seam.
 - Blu-ray display time is anchored at the demuxer open.
+- A Blu-ray makes no timestamp wrap guess. The demuxer used to place a wrap
+  point 60 s before the first packet it read; a title the disc resumed
+  part-way into its film had that point mid-film, and after going back
+  before it the picture froze for about 2 s where it sat.
+- Chapter next and previous go to the chapter and play it at normal speed:
+  fast forward, rewind, tempo play and pause all end. The seek bar comes up
+  with the chapter's first picture, after the seek, not over the old picture
+  before it.
+- A packet flagged as damaged at a seamless clip join is delivered, not
+  dropped: the frame it carried was lost and the picture hitched at every
+  join.
 - After a seek, a stale audio start no longer holds the clock back (a frozen
   picture), and untimed fragments from before the seek are dropped before the
   decoder.
@@ -357,7 +373,9 @@ Platform:
   screen once per boot, so you can see it was found. The module is loaded
   with three arithmetic errors in Amlogic's code corrected (a stepped HLG
   tone curve, and tone curve and saturation tables rounded down instead of
-  to nearest); the file itself is never changed.
+  to nearest); the file itself is never changed. A module that already
+  carries one of these corrections can say so in its `.modinfo`
+  (`dovi_corrections=`), and that part is left as it is.
 - **Hostname** `symphony-coreelec-0`, published over mDNS as
   `symphony-coreelec-0.local`. A hostname set in CoreELEC's settings still
   takes precedence. Only on a slot stick: an existing CoreELEC install
