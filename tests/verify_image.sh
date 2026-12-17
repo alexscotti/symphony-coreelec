@@ -50,8 +50,11 @@ done
 # --- the theater flavor (SYMPHONY_THEATER=yes) adds the skin, symphony-config
 # and makemkv; a public build must carry none of it (and MakeMKV's license
 # forbids redistributing makemkvcon, so for that one it is not a preference)
+# No /usr/cache/timezone: symphony-config stopped baking a zone in; the
+# theater overlay's symphony-timezone writes /storage/.cache/timezone from
+# the site (see symphony-config's package.mk).
 THEATER_PATHS="/usr/config/autostart.sh /usr/cache/services/sshd.conf /usr/cache/services/samba.conf
-  /usr/cache/timezone /usr/cache/journald.conf.d/00_settings.conf
+  /usr/cache/journald.conf.d/00_settings.conf
   /usr/share/symphony/guisettings.d/50-theater.xml
   /usr/share/symphony/userdata/peripheral_data/cec_HDMI.xml
   /usr/share/symphony/userdata/addon_data/service.coreelec.settings/oe_settings.xml
