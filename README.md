@@ -156,6 +156,12 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   player-led when it does not. A box updated from an earlier build moves to
   Auto if it was on the default (TV-led) and keeps a mode chosen in its
   settings.
+- A Blu-ray carrying both Dolby Vision and HDR10+ plays in HDR10+ by
+  default, when the display takes HDR10+. The setting **Blu-ray with Dolby
+  Vision and HDR10+** (with the Dolby Vision settings, Advanced level)
+  chooses Prefer HDR10+ or Prefer Dolby Vision. A display without HDR10+
+  gets Dolby Vision either way. Builds before this setting always played
+  such a disc in Dolby Vision.
 - An FEL title keeps its enhancement layer: the HEVC decoder and the `amdv`
   driver no longer bypass the EL of a stream the player identifies as FEL.
 - The enhancement-layer type of a title outlives the codec instance, so a
