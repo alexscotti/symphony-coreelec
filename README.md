@@ -179,6 +179,13 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   not the new clip's queue (which held its first keyframe); the decoder
   reset at a join only happens when the new clip has not yet fed a keyframe.
   This removes multi-second freezes where an intro joins the film.
+- A chapter skip in an FEL title can no longer leave the picture frozen with
+  the audio running: when only one of the two layers was marked as being on
+  the new clip, every base-layer frame was dropped until the title was
+  stopped.
+- The last frame of an FEL clip is decoded when nothing follows it. It used
+  to stay in the decoder's input, and the screen went black at the end of
+  the clip (a menu's lead-in, for example) until a key was pressed.
 - Enhancement-layer pairing: an enhancement layer is owed only to a
   base-layer frame that is still missing one; a base-layer keyframe without
   a decode timestamp drops a stale enhancement layer and never pairs with an
@@ -190,6 +197,11 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   closes.
 - Video timestamps are checked in at the stream offset they were written at
   (matthane).
+- Standard (TV-led) Dolby Vision can go out with the last conversion in the
+  box's Dolby Vision hardware left out, and the metadata's colour matrices
+  rewritten to match. Off at every boot, and only for a display or video
+  processor known to read those matrices: a controller turns it on with a
+  POST to `/dolby_vision_tunnel` on the box's web server.
 
 ### Blu-ray and BD-J menus
 
@@ -217,6 +229,9 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   with `-Xrs`).
 - A retail disc's own BD-J logger can be switched on, for diagnosis.
 - Opening a disc no longer reads every playlist on it.
+- A UHD Blu-ray opened while the HDMI link reconnects is still told that the
+  display is UHD. It used to be told it was not, and some discs then played
+  their "UHD player required" warning instead of the film.
 - A secondary (picture-in-picture) video track is never chosen as the
   feature.
 - Timed still menus (an FBI warning, for example) are released when their
@@ -288,6 +303,10 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
 
 ### Video output
 
+- 4:2:0 chroma is placed on the lines the stream signals. The video layer
+  used to centre every stream's chroma between two luma lines, but UHD
+  Blu-ray and most HDR10 and Dolby Vision encodes put it on the upper one,
+  so colour sat half a line off the picture. The stream parser is v-lix's.
 - A software-decoded segment after a hardware-decoded menu gets a
   renderer that can draw it, and its frames are released: this was a memory leak that ran the box out of memory.
 - 3D Blu-rays switch the output to frame packing with Kodi's default mode
@@ -721,7 +740,8 @@ internet.
 
 - **The Host Management page has no authentication.** It listens on port 80
   on every interface. Anyone who can reach the box can upload a bundle,
-  install it, switch slots or reboot.
+  install it, switch slots or reboot, and can turn the Dolby Vision output
+  switch above (`/dolby_vision_tunnel`) on or off.
 - **No CSRF protection.** Install, go back and reboot are plain form posts
   with no token, so a web page open in any browser on the same network can
   trigger them. (Upload cannot be triggered this way: it needs a CORS
