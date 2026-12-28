@@ -313,6 +313,12 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   pattern the finest colour detail across the picture reached a capture at
   half its strength. It now takes one pixel of the pair while Source direct
   repeats the samples, and the pattern arrives as the source holds it.
+- A picture shown at its own size is not filtered. The scaler's dejaggy
+  filter, meant for a picture being enlarged, was also on when nothing was
+  scaled, for any video up to 2048 wide: with Source direct, every 1080p
+  film (and DVD) had about a sixteenth of each neighbouring line mixed into
+  every line. On a test pattern single lines now arrive as the source holds
+  them.
 - A software-decoded segment after a hardware-decoded menu gets a
   renderer that can draw it, and its frames are released: this was a memory leak that ran the box out of memory.
 - 3D Blu-rays switch the output to frame packing with Kodi's default mode
