@@ -401,6 +401,21 @@ Platform:
   to nearest); the file itself is never changed. A module that already
   carries one of these corrections can say so in its `.modinfo`
   (`dovi_corrections=`), and that part is left as it is.
+- **Follows a SymphonyVP video processor.** When the box's HDMI output goes
+  into a [SymphonyVP](https://github.com/alexscotti/symphonyvp) processor on
+  the same network, the box finds it by itself (the processor reads a name
+  the box sends over HDMI, so it works through an HDMI switch) and, while it
+  feeds it:
+  sends every video the way the processor asks (its own resolution and frame
+  rate, no conversion between SDR, HDR and Dolby Vision, the Dolby Vision
+  kind the processor reads, the direct Dolby Vision output); and keeps
+  subtitles, the seek bar, the info overlay and Kodi's menus on the part of
+  the picture the processor puts on the screen (a subtitle in a black bar the
+  processor crops is moved to the picture's edge). The Kodi settings it
+  changes are put back when the box no longer feeds the processor; one you
+  change yourself meanwhile is left as you set it. The processor's Dashboard
+  shows the box as its source, paired. Settings, Player, Videos, "Follow a SymphonyVP
+  processor", turns it off. With no processor on the network nothing changes.
 - **Hostname** `symphony-coreelec-0`, published over mDNS as
   `symphony-coreelec-0.local`. A hostname set in CoreELEC's settings still
   takes precedence. Only on a slot stick: an existing CoreELEC install
@@ -742,6 +757,11 @@ internet.
   on every interface. Anyone who can reach the box can upload a bundle,
   install it, switch slots or reboot, and can turn the Dolby Vision output
   switch above (`/dolby_vision_tunnel`) on or off.
+- **Following a SymphonyVP processor** makes the box ask devices on the
+  network that announce themselves as one (`_symphonyvp._tcp`) for their
+  status, over plain HTTP. One is only believed, and its requests for Kodi
+  settings only followed, when it reports the name the box sends over HDMI
+  that start: a device has to be reading the box's HDMI output to know it.
 - **No CSRF protection.** Install, go back and reboot are plain form posts
   with no token, so a web page open in any browser on the same network can
   trigger them. (Upload cannot be triggered this way: it needs a CORS
