@@ -307,6 +307,12 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   used to centre every stream's chroma between two luma lines, but UHD
   Blu-ray and most HDR10 and Dolby Vision encodes put it on the upper one,
   so colour sat half a line off the picture. The stream parser is v-lix's.
+- Source direct's 4:2:2 output carries the source's own chroma samples. The
+  HDMI stage was left on the chip's "average" when it takes the output's
+  chroma from each pixel pair, which is not the mean of the pair: on a test
+  pattern the finest colour detail across the picture reached a capture at
+  half its strength. It now takes one pixel of the pair while Source direct
+  repeats the samples, and the pattern arrives as the source holds it.
 - A software-decoded segment after a hardware-decoded menu gets a
   renderer that can draw it, and its frames are released: this was a memory leak that ran the box out of memory.
 - 3D Blu-rays switch the output to frame packing with Kodi's default mode
@@ -408,7 +414,9 @@ Platform:
   feeds it:
   sends every video the way the processor asks (its own resolution and frame
   rate, no conversion between SDR, HDR and Dolby Vision, the Dolby Vision
-  kind the processor reads, the direct Dolby Vision output); and keeps
+  kind the processor reads - TV-led for one that reads standard Dolby Vision -
+  with the direct Dolby Vision output, and Dolby Vision for a title that
+  carries both Dolby Vision and HDR10+); and keeps
   subtitles, the seek bar, the info overlay and Kodi's menus on the part of
   the picture the processor puts on the screen (a subtitle in a black bar the
   processor crops is moved to the picture's edge). The Kodi settings it
