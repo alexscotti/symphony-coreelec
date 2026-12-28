@@ -125,6 +125,18 @@ default, and every later 3D title had its right eye a few lines low. The gap
 now returns to the frame-packing standard's 45 lines, and closing a title
 also clears the 3D mode it gave the video driver.
 
+Subtitles sit at the depth the disc gives them, picture by picture. A 3D
+Blu-ray carries that depth in its video, and nothing read it: subtitles
+stayed at the one fixed depth of the setting "Stereoscopic 3D depth of
+subtitles". It works for Blu-ray folders, ISOs and MKVs; an MKV needs the
+`3d-plane` tag on its subtitle tracks, which MakeMKV usually writes. The
+setting is added on top, so leave it at 0 for exactly the disc's depth. The
+method is Portisch's, from CoreELEC's Kodi tree.
+
+The second eye no longer breaks up into blocks about every two minutes. The
+video chip's 3D decoder makes them when the stream's frame counter wraps;
+the counter is now rewritten so that it does not (also Portisch's work).
+
 ### VC-1 plays without artifacts
 
 On the AM9 Pro, hardware VC-1 showed short horizontal lines on moving
@@ -239,6 +251,12 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
 - Fast forward and rewind work in a BD-J title, refused only where the disc
   forbids seeking.
 - Kodi no longer crashes reading the current item during a title change.
+- A Stop no longer waits forever for a background job that never runs (Kodi's
+  own fix, xbmc #28894): Kodi froze, with the display left in the film's
+  mode.
+- Over JSON-RPC, a file copied to the box while Kodi runs can be opened at
+  once. It was refused ("Invalid params") when Kodi had already listed its
+  folder.
 - Disc-menu state is published to the controller over JSON-RPC
   (`VideoPlayer.DiscMenuState`, and `VideoPlayer.DiscMenuSignals` with the
   raw inputs: graphics, seeking, BD-J, pop-up, playlist, still).
@@ -819,6 +837,10 @@ internet.
   this one started from.
 - matthane, for the video timestamp check-in fix in the decoder and for the
   A/V sync rework taken from CoreELEC's Kodi tree.
+- Portisch, for the 3D subtitle depth and the 3D decoder's frame counter fix,
+  also from CoreELEC's Kodi tree.
+- pannal, for the method of sending Dolby Vision in the film's own colour
+  format.
 - Azul Zulu 8 JRE (BD-J).
 
 Each component keeps its own licence; the fork's own files are GPL-2.0 or
