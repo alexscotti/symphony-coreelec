@@ -446,7 +446,8 @@ Platform:
   Dolby Vision and HDR10+); and keeps
   subtitles, the seek bar, the info overlay and Kodi's menus on the part of
   the picture the processor puts on the screen (a subtitle in a black bar the
-  processor crops is moved to the picture's edge). The Kodi settings it
+  processor crops is moved to the picture's edge), laid out across the whole
+  width of that part. The Kodi settings it
   changes are put back when the box no longer feeds the processor; one you
   change yourself meanwhile is left as you set it. The processor's Dashboard
   shows the box as its source, paired. Settings, Player, Videos, "Follow a SymphonyVP
