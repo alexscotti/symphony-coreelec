@@ -421,8 +421,11 @@ Platform:
   sends every video the way the processor asks (its own resolution and frame
   rate, no conversion between SDR, HDR and Dolby Vision, the Dolby Vision
   kind the processor reads - TV-led for one that reads standard Dolby Vision -
-  with the direct Dolby Vision output, and Dolby Vision for a title that
-  carries both Dolby Vision and HDR10+); and keeps
+  with the direct Dolby Vision output and, for a processor that asks for it,
+  in the film's own colour format (the picture as the film holds it, with
+  the film's own matrices in the metadata: the method is pannal's, from
+  pannal/linux-amlogic#43), and Dolby Vision for a title that carries both
+  Dolby Vision and HDR10+); and keeps
   subtitles, the seek bar, the info overlay and Kodi's menus on the part of
   the picture the processor puts on the screen (a subtitle in a black bar the
   processor crops is moved to the picture's edge). The Kodi settings it
