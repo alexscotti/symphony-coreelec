@@ -168,6 +168,10 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   the GUI is repainted, and the video keeps its output mode.
 - A receiver or display that drops the HDMI link for a moment, just as Kodi
   changes the output, no longer crashes the kernel and restarts the box.
+- Switching the TV off no longer puts the box to sleep. Kodi's own default is
+  to suspend it over HDMI-CEC, and in our tests an AM9 Pro did not always wake
+  up again. To have it back: Settings > System > Input > Peripherals > CEC
+  Adapter, "When the TV is switched off".
 - Leaving 3D no longer ends on a black screen: the HDMI PHY is set up again
   after the last mode change out of 3D.
 
