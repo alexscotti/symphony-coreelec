@@ -166,6 +166,8 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
 - An HDMI unplug or reconnect: the display's capabilities are kept while it
   is disconnected, a reconnect at the same mode does not rebuild the window,
   the GUI is repainted, and the video keeps its output mode.
+- A receiver or display that drops the HDMI link for a moment, just as Kodi
+  changes the output, no longer crashes the kernel and restarts the box.
 - Leaving 3D no longer ends on a black screen: the HDMI PHY is set up again
   after the last mode change out of 3D.
 
