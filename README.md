@@ -125,7 +125,7 @@ default, and every later 3D title had its right eye a few lines low. The gap
 now returns to the frame-packing standard's 45 lines, and closing a title
 also clears the 3D mode it gave the video driver.
 
-Subtitles sit at the depth the disc gives them, picture by picture. A 3D
+Subtitles sit at the depth the disc gives them. A 3D
 Blu-ray carries that depth in its video, and nothing read it: subtitles
 stayed at the one fixed depth of the setting "Stereoscopic 3D depth of
 subtitles". It works for Blu-ray folders, ISOs and MKVs; an MKV needs the
@@ -134,10 +134,11 @@ setting is added on top, so leave it at 0 for exactly the disc's depth. The
 method is Portisch's, from CoreELEC's Kodi tree.
 
 Some films move that depth while a subtitle is on the screen (Avatar: Fire and
-Ash does it often), which can look like small sideways steps. "Keep each 3D
-subtitle at one depth", next to that setting and off by default, holds a
-subtitle at the depth it comes up with. Something in the film that moves
-closer while it is up can then look nearer than the subtitle.
+Ash does it often), which can look like small sideways steps. So a subtitle
+stays at the depth it comes up with. Something in the film that moves closer
+while it is up can then look nearer than the subtitle. To follow the disc
+picture by picture instead, turn off "Keep each 3D subtitle at one depth",
+next to the depth setting.
 
 The second eye no longer breaks up into blocks about every two minutes. The
 video chip's 3D decoder makes them when the stream's frame counter wraps;
