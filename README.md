@@ -168,6 +168,8 @@ no copy, and Kodi's VC-1 timestamp fixes. VC-1 and MPEG-2 decode in hardware.
   the GUI is repainted, and the video keeps its output mode.
 - A receiver or display that drops the HDMI link for a moment, just as Kodi
   changes the output, no longer crashes the kernel and restarts the box.
+- A display whose formats change during a film (a video processor switched
+  to pass-through, for example) no longer leaves a purple and green picture.
 - Switching the TV off no longer puts the box to sleep. Kodi's own default is
   to suspend it over HDMI-CEC, and in our tests an AM9 Pro did not always wake
   up again. To have it back: Settings > System > Input > Peripherals > CEC
